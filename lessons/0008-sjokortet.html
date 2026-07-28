@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lektion 08 — Sjökortet: din koll</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<article class="lesson">
+
+  <p class="kicker">Segla · Lektion 08 · Sjön</p>
+  <h1 class="lesson-title">Sjökortet — din koll</h1>
+
+  <p class="lesson-goal">
+    <strong>Målet:</strong> läsa djup och faror på sjökortet, veta var du är, och planera en säker
+    linje genom ett sund <em>innan</em> du seglar in i det. Märkena bekräftar — kortet planerar.
+  </p>
+
+  <h2>Kortet är primärt</h2>
+  <p>
+    Du ska aldrig behöva "råka" upptäcka ett grund. Du vet var det ligger <em>i förväg</em> — från
+    sjökortet. Prickarna och märkena (<a href="0006-sjomarken-lateral.html">L06</a>–<a href="0007-kardinalmarken.html">L07</a>)
+    bekräftar bara att du ligger där du tror.
+  </p>
+
+  <h2>Vad kortet visar</h2>
+  <figure>
+    <svg viewBox="0 0 360 240" role="img" aria-labelledby="sk-title sk-desc">
+      <title id="sk-title">Ett sund på sjökortet</title>
+      <desc id="sk-desc">Gult land upptill och nedtill, blått grunt vatten längs stränderna,
+        vitt djupt vatten i mitten med djupsiffror, två stengrund, ett rött och ett grönt märke
+        samt en magenta farledslinje genom sundet.</desc>
+
+      <!-- grunt vatten -->
+      <rect x="0" y="44" width="360" height="34" fill="#d8e8f2"/>
+      <rect x="0" y="164" width="360" height="34" fill="#d8e8f2"/>
+      <!-- land -->
+      <path d="M0 0 H360 V48 C300 64 255 42 195 52 C135 62 70 44 0 54 Z" fill="#ece3b3"/>
+      <path d="M0 240 H360 V196 C300 182 250 206 190 194 C130 184 70 204 0 192 Z" fill="#ece3b3"/>
+
+      <!-- farled + riktning -->
+      <polyline points="16,132 110,128 210,122 338,120" fill="none" stroke="#b0308a" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M348 120 L337 114 L337 126 Z" fill="#b0308a"/>
+      <text x="300" y="110" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#b0308a">IN — mot hamn</text>
+
+      <!-- djupsiffror -->
+      <g font-family="system-ui, sans-serif" font-size="11" fill="#4a6f8a">
+        <text x="92" y="118">8</text>
+        <text x="176" y="106">6</text>
+        <text x="262" y="126">9</text>
+        <text x="66" y="66">2</text>
+        <text x="300" y="186">1</text>
+        <text x="150" y="188">0,7</text>
+      </g>
+
+      <!-- grund (sten) -->
+      <g stroke="#1f2a33" stroke-width="2">
+        <line x1="145" y1="92" x2="157" y2="92"/><line x1="151" y1="86" x2="151" y2="98"/>
+        <line x1="235" y1="176" x2="247" y2="176"/><line x1="241" y1="170" x2="241" y2="182"/>
+      </g>
+      <ellipse cx="151" cy="92" rx="12" ry="10" fill="none" stroke="#b0308a" stroke-width="1" stroke-dasharray="2 2"/>
+      <ellipse cx="241" cy="176" rx="12" ry="10" fill="none" stroke="#b0308a" stroke-width="1" stroke-dasharray="2 2"/>
+
+      <!-- märken: in åt höger → röd om babord (topp), grön om styrbord (botten) -->
+      <rect x="120" y="98" width="11" height="18" fill="#c0392b"/>
+      <polygon points="210,140 204,152 216,152" fill="#2e7d55"/><rect x="207" y="152" width="6" height="12" fill="#2e7d55"/>
+
+      <!-- båt -->
+      <path d="M22 132 C34 138 34 150 22 156 C28 148 28 140 22 132 Z" fill="#4a5a68" transform="rotate(-8 28 144)"/>
+    </svg>
+    <figcaption>Ett sund uppifrån. Magenta = farleden med riktning — här <strong>IN</strong> åt höger:
+      röd om babord, grön om styrbord. Segla i djupt (vitt) vatten förbi grunden.</figcaption>
+  </figure>
+
+  <table class="tbl">
+    <caption>Fem symboler att kunna</caption>
+    <tbody>
+      <tr><th>Siffror i vattnet</th><td>Djup i meter (vid en referensnivå)</td></tr>
+      <tr><th>Vitt → blått</th><td>Djupt → grunt. Blått = var försiktig.</td></tr>
+      <tr><th>Gult</th><td>Land</td></tr>
+      <tr><th>+ (ofta med prickring)</th><td>Sten / grund — håll undan</td></tr>
+      <tr><th>Magenta streck</th><td>Farled (med riktning utsatt)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Var är jag?</h2>
+  <p>
+    Som nybörjare: en <strong>sjökorts-app eller plotter med GPS</strong> visar din position som en
+    prick på kortet, live. Det är din bästa koll. Komplettera med ögonen — känn igen uddar, öar och
+    märken och para ihop med kortet. Har båten <span class="term">ekolod</span> är det en extra
+    kontroll: jämför uppmätt djup med kortets siffror.
+  </p>
+
+  <h2>Planera linjen genom sundet</h2>
+  <ol>
+    <li><strong>Titta på sundet i förväg.</strong> Hitta det djupa (vita) stråket och se var grunden ligger.</li>
+    <li><strong>Välj en linje i djupt vatten med marginal</strong> — inte kortaste rakvägen om den skär ett grund.</li>
+    <li><strong>Notera märkena:</strong> vilken sida ska du passera dem (L06–L07)?</li>
+    <li><strong>Kolla vinden:</strong> kan du segla linjen, eller måste du kryssa (<a href="0005-stagvandning.html">L05</a>) genom sundet?</li>
+  </ol>
+
+  <div class="aha">
+    <span class="aha__label">Håll marginal</span>
+    <p style="margin:0">
+      Giggen går bara 0,6 m — men <strong>vattenståndet varierar</strong> med vind och lufttryck
+      (västkusten har liten tidvattenskillnad, men vinden kan trycka ut eller in vatten
+      decimetrar). Sikta på gott om vatten under kölen, inte 0,6 m på pappret.
+    </p>
+  </div>
+
+  <section class="quiz" data-quiz aria-label="Snabbtest: sjökortet">
+    <h2>Snabbtest</h2>
+    <p style="margin-top:-0.3rem;color:var(--ink-soft);font-size:0.95rem">Ur minnet först.</p>
+
+    <div class="quiz__item" data-answer="0">
+      <p class="quiz__prompt">1. Siffrorna i vattnet på sjökortet visar?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Djup i meter</button>
+        <button class="quiz__opt" type="button">Avstånd till land</button>
+        <button class="quiz__opt" type="button">Fartgräns</button>
+        <button class="quiz__opt" type="button">Våghöjd</button>
+      </div>
+      <p class="quiz__explain" hidden>Djup i meter vid en referensnivå. Vitt = djupt, blått = grunt.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="0">
+      <p class="quiz__prompt">2. Ditt primära sätt att veta var du är, som nybörjare?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Sjökorts-app med GPS</button>
+        <button class="quiz__opt" type="button">Gissa efter känsla</button>
+        <button class="quiz__opt" type="button">Fråga andra båtar</button>
+        <button class="quiz__opt" type="button">Följa strömmen</button>
+      </div>
+      <p class="quiz__explain" hidden>GPS-pricken på kortet ger koll live. Komplettera med landmärken och ekolod.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">3. Ett "+" (ofta med prickring) på kortet betyder?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Ankarplats</button>
+        <button class="quiz__opt" type="button">Sten / grund</button>
+        <button class="quiz__opt" type="button">Hamn</button>
+        <button class="quiz__opt" type="button">Broöppning</button>
+      </div>
+      <p class="quiz__explain" hidden>Sten/grund. Prickringen betyder ofta undervattenssten — håll undan.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">4. Du planerar en linje genom ett sund. Vad väljer du?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Kortaste vägen rakt igenom</button>
+        <button class="quiz__opt" type="button">Djupt vatten med marginal</button>
+        <button class="quiz__opt" type="button">Närmast land hela tiden</button>
+        <button class="quiz__opt" type="button">Följa andra båtar blint</button>
+      </div>
+      <p class="quiz__explain" hidden>Djupt stråk + marginal till grunden. Kortaste vägen kan skära ett grund.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">5. Varför marginal även om giggen bara går 0,6 m?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Kölen kan växa</button>
+        <button class="quiz__opt" type="button">Vattenståndet varierar</button>
+        <button class="quiz__opt" type="button">Kortet är alltid fel</button>
+        <button class="quiz__opt" type="button">Fart ökar djupet</button>
+      </div>
+      <p class="quiz__explain" hidden>Vind och lufttryck ändrar vattenståndet decimetrar — planera med luft under kölen.</p>
+    </div>
+
+    <p class="quiz__score" data-score aria-live="polite"></p>
+  </section>
+
+  <div class="ask-teacher">
+    <strong>Fråga din lärare.</strong> T.ex.:
+    <em>"Vilken sjökorts-app funkar på västkusten?"</em>,
+    <em>"Hur ser farledens riktning ut på kortet?"</em> eller
+    <em>"Hur mycket marginal räcker i ett trångt sund?"</em>
+  </div>
+
+  <div class="footer-block">
+    <h2>Källor &amp; vidare läsning</h2>
+    <ul class="sources">
+      <li>Sjöfartsverket (sjofartsverket.se) — sjökort och kortsymboler. Digitala kort: t.ex. plotter-/telefonappar med svenska sjökort.</li>
+      <li>Sjömärken: <a href="../reference/sjomarken.html">snabbkort</a> · Ordlista: <a href="../GLOSSARY.md">GLOSSARY.md</a>.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a href="0007-kardinalmarken.html">← Lektion 07: Kardinalmärken</a>
+    <a href="../GLOSSARY.md">Ordlista</a>
+    <a href="0009-vajning-batvett.html">Nästa: Lektion 09 — Väjning &amp; båtvett →</a>
+  </nav>
+
+</article>
+</body>
+</html>

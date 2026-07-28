@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seglingsordlista</title>
+<style>
+/* ============================================================
+   SEGLA — delad stilmall för alla lektioner
+   Ren, läsbar, print-vänlig. Ljust + mörkt läge.
+   ============================================================ */
+
+:root {
+  --paper:      #fbf9f4;
+  --paper-2:    #f3efe6;
+  --ink:        #1c2733;
+  --ink-soft:   #4a5a68;
+  --line:       #d9d2c4;
+  --sea:        #0d5c8a;   /* huvudaccent, djuphavsblå */
+  --sea-soft:   #eaf2f8;
+  --nogo:       #c0392b;   /* no-go / varning */
+  --nogo-soft:  #f7e6e3;
+  --go:         #2e7d55;   /* rätt / positivt */
+  --go-soft:    #e6f2ec;
+  --amber:      #b8860b;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans:  system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --measure:    38rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:    #10161c;
+    --paper-2:  #182027;
+    --ink:      #e7edf2;
+    --ink-soft: #a6b4c0;
+    --line:     #2c3841;
+    --sea:      #5fb0e0;
+    --sea-soft: #14222e;
+    --nogo:     #e8776b;
+    --nogo-soft:#2a1a18;
+    --go:       #6fca97;
+    --go-soft:  #16241d;
+    --amber:    #d8a94a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  padding: 2.4rem 1.3rem 4rem;
+}
+
+.lesson {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* ---- Sidhuvud ---- */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sea);
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+.lesson-title {
+  font-size: 2.15rem;
+  line-height: 1.12;
+  margin: 0 0 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.lesson-goal {
+  background: var(--sea-soft);
+  border-left: 4px solid var(--sea);
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1.1rem;
+  font-size: 1.02rem;
+  margin: 0 0 2.4rem;
+}
+.lesson-goal strong { color: var(--sea); }
+
+/* ---- Brödtext ---- */
+h2 {
+  font-size: 1.4rem;
+  margin: 2.6rem 0 0.7rem;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+}
+h3 { font-size: 1.12rem; margin: 1.6rem 0 0.4rem; }
+p  { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin: 0.25rem 0; }
+a { color: var(--sea); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* Nyckelterm — markeras vid första bruk */
+.term {
+  font-weight: 700;
+  color: var(--sea);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ---- Aha-ruta / callout ---- */
+.aha {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.6rem 0;
+}
+.aha__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* ---- Figur / diagram ---- */
+figure { margin: 1.8rem 0; text-align: center; }
+figure svg { max-width: min(100%, 30rem); height: auto; }
+figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 0.6rem;
+}
+
+/* ---- Tabell ---- */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  margin: 1.2rem 0;
+}
+.tbl caption {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+.tbl th, .tbl td {
+  text-align: left;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.tbl th { font-family: var(--font-sans); font-size: 0.82rem; letter-spacing: 0.03em; }
+.tbl tr:last-child td { border-bottom: none; }
+
+/* ---- Källor / fråga läraren / navigering ---- */
+.footer-block {
+  margin-top: 2.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.ask-teacher {
+  background: var(--go-soft);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 2rem 0;
+  font-size: 1rem;
+}
+.ask-teacher strong { color: var(--go); }
+.sources { font-size: 0.95rem; color: var(--ink-soft); }
+.sources li { margin: 0.4rem 0; }
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  margin-top: 2.4rem;
+}
+.lesson-nav a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.4rem 0.95rem;
+  background: var(--paper-2);
+}
+
+/* ============================================================
+   QUIZ (styras av ../assets/quiz.js)
+   ============================================================ */
+.quiz {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem 1.5rem;
+  margin: 2rem 0;
+}
+.quiz > h2 { border: none; margin-top: 0; }
+.quiz__item { margin: 0 0 1.5rem; }
+.quiz__item:last-of-type { margin-bottom: 0.5rem; }
+.quiz__prompt { font-weight: 700; margin-bottom: 0.6rem; }
+.quiz__options { display: grid; gap: 0.5rem; }
+.quiz__opt {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+.quiz__opt:hover:not(:disabled) { border-color: var(--sea); }
+.quiz__opt:disabled { cursor: default; }
+.quiz__opt.is-correct {
+  border-color: var(--go);
+  background: var(--go-soft);
+  font-weight: 700;
+}
+.quiz__opt.is-wrong {
+  border-color: var(--nogo);
+  background: var(--nogo-soft);
+}
+.quiz__explain {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin: 0.6rem 0 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--line);
+}
+.quiz__score {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  margin: 1rem 0 0;
+  color: var(--sea);
+}
+
+/* ============================================================
+   SEKVENS-ÖVNING (styras av ../assets/sequence.js)
+   ============================================================ */
+.seq {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.2rem 1.3rem 1.3rem;
+  margin: 2rem 0;
+}
+.seq__prompt { font-weight: 700; margin: 0 0 0.8rem; }
+.seq__pool { display: grid; gap: 0.55rem; }
+.seq__item {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: border-color .12s, background .12s;
+}
+.seq__item:hover:not(:disabled) { border-color: var(--sea); }
+.seq__item.is-done  { border-color: var(--go);   background: var(--go-soft);   cursor: default; }
+.seq__item.is-wrong { border-color: var(--nogo); background: var(--nogo-soft); }
+.seq__num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--go); color: #fff;
+  font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700;
+}
+.seq__status { font-family: var(--font-sans); font-weight: 700; margin: 0.9rem 0 0; min-height: 1.3em; }
+.seq__status.is-ok  { color: var(--go); }
+.seq__status.is-bad { color: var(--nogo); }
+.seq__reset {
+  font-family: var(--font-sans); font-size: 0.85rem; margin-top: 0.7rem;
+  background: none; border: 1px solid var(--line); border-radius: 20px;
+  padding: 0.3rem 0.85rem; cursor: pointer; color: var(--ink-soft);
+}
+
+/* ============================================================
+   UTSKRIFT
+   ============================================================ */
+@media print {
+  :root {
+    --paper: #fff; --paper-2: #fff; --ink: #000; --ink-soft: #333;
+    --line: #bbb; --sea: #0d5c8a; --sea-soft: #f2f6f9;
+  }
+  body { font-size: 11pt; padding: 0; }
+  .quiz__opt { border-color: #999; }
+  .lesson-nav, .quiz__score { display: none; }
+  a { text-decoration: none; color: inherit; }
+  figure, .aha, .quiz__item { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<article class="lesson">
+<h1 class="lesson-title">Seglingsordlista</h1>
+<p>Kanoniska termer för den här arbetsytan. Alla lektioner använder dessa ord. Växer allteftersom Simon lär sig — en term läggs till när den är förstådd och använd.</p>
+<h2>Vinden &amp; segellägen</h2>
+<p><strong>Lovart</strong>:</p>
+<p>Sidan som vinden kommer ifrån.</p>
+<p><em>Undvik</em>: uppvind, vindsidan</p>
+<p><strong>Lä</strong>:</p>
+<p>Sidan bort från vinden — dit vinden blåser.</p>
+<p><em>Undvik</em>: nedvind</p>
+<p><strong>I vindögat</strong>:</p>
+<p>Riktningen rakt mot vinden, där seglen inte kan driva båten.</p>
+<p><em>Undvik</em>: dikvind, rakt mot vinden</p>
+<p><strong>No-go-zon</strong>:</p>
+<p>Kilen ca 45° på var sida om vindögat där man inte kan segla.</p>
+<p><em>Undvik</em>: dödzon</p>
+<p><strong>Bidevind</strong>:</p>
+<p>Segelläget så nära vinden båten kan segla, strax utanför no-go-zonen (~45°).</p>
+<p><em>Undvik</em>: högt, kryssläge</p>
+<p><strong>Halvvind</strong>:</p>
+<p>Segelläge med vinden rakt in från sidan (~90°).</p>
+<p><em>Undvik</em>: tvärvind</p>
+<p><strong>Slör</strong>:</p>
+<p>Segelläge med vinden snett akterifrån, mellan halvvind och läns.</p>
+<p><em>Alias</em>: rumt</p>
+<p><strong>Läns</strong>:</p>
+<p>Segelläge med vinden rakt akterifrån (~180°).</p>
+<p><em>Undvik</em>: undanvind</p>
+<p><strong>Kryssa</strong>:</p>
+<p>Att ta sig mot vinden genom att sicksacka i bidevind och byta halsar.</p>
+<p><em>Undvik</em>: att slå (att slå = stagvända, en enskild vändning i kryssen)</p>
+<h2>Segel &amp; trim</h2>
+<p><strong>Skot</strong>:</p>
+<p>Repet som styr hur långt ut ett segel sitter.</p>
+<p><em>Undvik</em>: lina, rep (fall = repet som hissar seglet — inte samma sak)</p>
+<p><strong>Skota in / skota ut</strong>:</p>
+<p>Att dra hem seglet (in) respektive släppa ut det (ut).</p>
+<p><em>Alias</em>: skota hem / släppa på</p>
+<p><strong>Segeltrim</strong>:</p>
+<p>Att ställa seglets vinkel mot vinden för mest drag och minst broms.</p>
+<p><em>Undvik</em>: att ställa seglet</p>
+<p><strong>Förlik</strong>:</p>
+<p>Seglets framkant. Att den &quot;killar&quot; (fladdrar) är tecknet på att seglet sitter för långt ut.</p>
+<p><em>Undvik</em>: framkant</p>
+<p><strong>Killa</strong>:</p>
+<p>När seglet eller förliket fladdrar för att det inte fångar vinden.</p>
+<p><em>Alias</em>: fladdra, backa (löst)</p>
+<p><strong>Storsegel</strong>:</p>
+<p>Det stora seglet bakom masten.</p>
+<p><em>Alias</em>: storen</p>
+<p><strong>Försegel</strong>:</p>
+<p>Segel framför masten. Vanligaste typen kallas fock.</p>
+<p><em>Alias</em>: fock, genua (stor, överlappande fock)</p>
+<h2>Båt &amp; rigg</h2>
+<p><strong>Jolle</strong>:</p>
+<p>Liten öppen båt utan hytt. Giggen är en köljolle — en jolle med fast köl.</p>
+<p><em>Undvik</em>: eka, småbåt</p>
+<p><strong>Långköl</strong>:</p>
+<p>Köl som löper längs en stor del av skrovets botten. Ger stabilitet och kursstadga, men trögare svängar.</p>
+<p><em>Undvik</em>: fenköl (kort, djup köl — motsatsen)</p>
+<p><strong>Partialrigg (7/8)</strong>:</p>
+<p>Rigg där förstaget fäster en bit under masttoppen (t.ex. 7/8 upp), inte högst upp.</p>
+<p><em>Alias</em>: fraktionsrigg</p>
+<p><strong>Förstag</strong>:</p>
+<p>Vajern från fören upp i masten som focken sätts på.</p>
+<p><em>Undvik</em>: stag (det finns flera stag)</p>
+<p><strong>Rorkult</strong>:</p>
+<p>Spaken du styr rodret med. Bakvänd — för den åt ett håll → båten svänger åt andra.</p>
+<p><em>Alias</em>: rorpinne</p>
+<h2>Manövrar &amp; sidor</h2>
+<p><strong>Babord</strong>:</p>
+<p>Vänster sida ombord, sett framåt.</p>
+<p><em>Undvik</em>: vänster (ombord säger man babord)</p>
+<p><strong>Styrbord</strong>:</p>
+<p>Höger sida ombord, sett framåt.</p>
+<p><em>Undvik</em>: höger</p>
+<p><strong>Halsar</strong>:</p>
+<p>Vilken sida vinden träffar. Babords halsar = vind från babord; styrbords halsar = vind från styrbord.</p>
+<p><em>Undvik</em>: tack (engelska)</p>
+<p><strong>Stagvändning</strong>:</p>
+<p>Att svänga fören genom vindögat så vinden kommer på andra sidan.</p>
+<p><em>Alias</em>: att slå</p>
+<p><strong>Gippa</strong>:</p>
+<p>Att svänga aktern genom vinden (nedvindsvändning) — motsatsen till stagvändning.</p>
+<p><em>Undvik</em>: kovända</p>
+<p><strong>I stag</strong>:</p>
+<p>Att fastna rakt mot vinden utan fart, med killande segel.</p>
+<p><em>Alias</em>: in irons (engelska)</p>
+<h2>Sjön &amp; märken</h2>
+<p><strong>Sjömärke</strong>:</p>
+<p>Märke i eller vid vattnet som visar farled, grund eller säkert vatten.</p>
+<p><em>Undvik</em>: boj (en boj är bara en sorts sjömärke)</p>
+<p><strong>Farled</strong>:</p>
+<p>Märkt väg genom vattnet, säker ner till ett visst djup. Har en bestämd riktning (står på sjökortet).</p>
+<p><em>Undvik</em>: rutt</p>
+<p><strong>Lateralmärke</strong>:</p>
+<p>Sjömärke som markerar sidan av en farled — rött (babord) eller grönt (styrbord).</p>
+<p><em>Undvik</em>: sidmärke</p>
+<p><strong>Prick</strong>:</p>
+<p>Smalt spröt-sjömärke, vanligt i skärgården. Röd med kan-topp = babord, grön med kon-topp = styrbord.</p>
+<p><em>Undvik</em>: pinne</p>
+<p><strong>Toppmärke</strong>:</p>
+<p>Symbolen högst upp på ett sjömärke (koner, bollar, kryss) som avslöjar märkets typ.</p>
+<p><em>Undvik</em>: topp</p>
+<p><strong>Kardinalmärke</strong>:</p>
+<p>Gul-svart märke som visar åt vilket väderstreck det säkra vattnet finns runt ett grund. Passera på den sida märket heter.</p>
+<p><em>Undvik</em>: väderstrecksmärke</p>
+<p><strong>Punktmärke</strong>:</p>
+<p>Svart märke med rött band och två svarta bollar som topp — markerar ett litet grund med säkert vatten runt om.</p>
+<p><em>Alias</em>: isolerat faromärke</p>
+<p><strong>Sjökort</strong>:</p>
+<p>Kartan över vattnet — visar djup, grund, land, farleder och sjömärken. Ditt primära planeringsverktyg.</p>
+<p><em>Undvik</em>: karta</p>
+<p><strong>Ekolod</strong>:</p>
+<p>Instrument som mäter djupet under båten. Extra kontroll mot sjökortets siffror.</p>
+<p><em>Alias</em>: djupmätare</p>
+<p><strong>Enslinje</strong>:</p>
+<p>Två fasta märken i linje som ger en säker kurs när du håller dem rakt bakom varandra.</p>
+<p><em>Alias</em>: ensmärken</p>
+<h2>Regler &amp; vett</h2>
+<p><strong>Väjningsplikt</strong>:</p>
+<p>Skyldigheten att hålla undan för en annan båt. Innebär inte att den med företräde får köra på — kollision ska alltid undvikas.</p>
+<p><em>Undvik</em>: lämna företräde</p>
+<p><strong>Svall</strong>:</p>
+<p>Vågorna din båt lämnar efter sig. Minimeras nära bryggor, badplatser och andra båtar.</p>
+<p><em>Undvik</em>: kölvatten (kölvatten = spåret, svall = vågorna)</p>
+<p><strong>Båtvett</strong>:</p>
+<p>De oskrivna reglerna om hänsyn och sjömanskap till sjöss.</p>
+<p><em>Alias</em>: sjövett</p>
+<nav class="lesson-nav"><a href="index.html">← Start</a></nav>
+</article>
+</body>
+</html>

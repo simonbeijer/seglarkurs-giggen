@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lektion 02 — Läsa vinden: ombord</title>
+<style>
+/* ============================================================
+   SEGLA — delad stilmall för alla lektioner
+   Ren, läsbar, print-vänlig. Ljust + mörkt läge.
+   ============================================================ */
+
+:root {
+  --paper:      #fbf9f4;
+  --paper-2:    #f3efe6;
+  --ink:        #1c2733;
+  --ink-soft:   #4a5a68;
+  --line:       #d9d2c4;
+  --sea:        #0d5c8a;   /* huvudaccent, djuphavsblå */
+  --sea-soft:   #eaf2f8;
+  --nogo:       #c0392b;   /* no-go / varning */
+  --nogo-soft:  #f7e6e3;
+  --go:         #2e7d55;   /* rätt / positivt */
+  --go-soft:    #e6f2ec;
+  --amber:      #b8860b;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans:  system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --measure:    38rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:    #10161c;
+    --paper-2:  #182027;
+    --ink:      #e7edf2;
+    --ink-soft: #a6b4c0;
+    --line:     #2c3841;
+    --sea:      #5fb0e0;
+    --sea-soft: #14222e;
+    --nogo:     #e8776b;
+    --nogo-soft:#2a1a18;
+    --go:       #6fca97;
+    --go-soft:  #16241d;
+    --amber:    #d8a94a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+  padding: 2.4rem 1.3rem 4rem;
+}
+
+.lesson {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* ---- Sidhuvud ---- */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sea);
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+.lesson-title {
+  font-size: 2.15rem;
+  line-height: 1.12;
+  margin: 0 0 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.lesson-goal {
+  background: var(--sea-soft);
+  border-left: 4px solid var(--sea);
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1.1rem;
+  font-size: 1.02rem;
+  margin: 0 0 2.4rem;
+}
+.lesson-goal strong { color: var(--sea); }
+
+/* ---- Brödtext ---- */
+h2 {
+  font-size: 1.4rem;
+  margin: 2.6rem 0 0.7rem;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+}
+h3 { font-size: 1.12rem; margin: 1.6rem 0 0.4rem; }
+p  { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin: 0.25rem 0; }
+a { color: var(--sea); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+/* Nyckelterm — markeras vid första bruk */
+.term {
+  font-weight: 700;
+  color: var(--sea);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ---- Aha-ruta / callout ---- */
+.aha {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.6rem 0;
+}
+.aha__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* ---- Figur / diagram ---- */
+figure { margin: 1.8rem 0; text-align: center; }
+figure svg { max-width: min(100%, 30rem); height: auto; }
+figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 0.6rem;
+}
+
+/* ---- Tabell ---- */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  margin: 1.2rem 0;
+}
+.tbl caption {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+.tbl th, .tbl td {
+  text-align: left;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.tbl th { font-family: var(--font-sans); font-size: 0.82rem; letter-spacing: 0.03em; }
+.tbl tr:last-child td { border-bottom: none; }
+
+/* ---- Källor / fråga läraren / navigering ---- */
+.footer-block {
+  margin-top: 2.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.ask-teacher {
+  background: var(--go-soft);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 2rem 0;
+  font-size: 1rem;
+}
+.ask-teacher strong { color: var(--go); }
+.sources { font-size: 0.95rem; color: var(--ink-soft); }
+.sources li { margin: 0.4rem 0; }
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  margin-top: 2.4rem;
+}
+.lesson-nav a {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.4rem 0.95rem;
+  background: var(--paper-2);
+}
+
+/* ============================================================
+   QUIZ (styras av ../assets/quiz.js)
+   ============================================================ */
+.quiz {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem 1.5rem;
+  margin: 2rem 0;
+}
+.quiz > h2 { border: none; margin-top: 0; }
+.quiz__item { margin: 0 0 1.5rem; }
+.quiz__item:last-of-type { margin-bottom: 0.5rem; }
+.quiz__prompt { font-weight: 700; margin-bottom: 0.6rem; }
+.quiz__options { display: grid; gap: 0.5rem; }
+.quiz__opt {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+.quiz__opt:hover:not(:disabled) { border-color: var(--sea); }
+.quiz__opt:disabled { cursor: default; }
+.quiz__opt.is-correct {
+  border-color: var(--go);
+  background: var(--go-soft);
+  font-weight: 700;
+}
+.quiz__opt.is-wrong {
+  border-color: var(--nogo);
+  background: var(--nogo-soft);
+}
+.quiz__explain {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin: 0.6rem 0 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--line);
+}
+.quiz__score {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  margin: 1rem 0 0;
+  color: var(--sea);
+}
+
+/* ============================================================
+   SEKVENS-ÖVNING (styras av ../assets/sequence.js)
+   ============================================================ */
+.seq {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.2rem 1.3rem 1.3rem;
+  margin: 2rem 0;
+}
+.seq__prompt { font-weight: 700; margin: 0 0 0.8rem; }
+.seq__pool { display: grid; gap: 0.55rem; }
+.seq__item {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: border-color .12s, background .12s;
+}
+.seq__item:hover:not(:disabled) { border-color: var(--sea); }
+.seq__item.is-done  { border-color: var(--go);   background: var(--go-soft);   cursor: default; }
+.seq__item.is-wrong { border-color: var(--nogo); background: var(--nogo-soft); }
+.seq__num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--go); color: #fff;
+  font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700;
+}
+.seq__status { font-family: var(--font-sans); font-weight: 700; margin: 0.9rem 0 0; min-height: 1.3em; }
+.seq__status.is-ok  { color: var(--go); }
+.seq__status.is-bad { color: var(--nogo); }
+.seq__reset {
+  font-family: var(--font-sans); font-size: 0.85rem; margin-top: 0.7rem;
+  background: none; border: 1px solid var(--line); border-radius: 20px;
+  padding: 0.3rem 0.85rem; cursor: pointer; color: var(--ink-soft);
+}
+
+/* ============================================================
+   UTSKRIFT
+   ============================================================ */
+@media print {
+  :root {
+    --paper: #fff; --paper-2: #fff; --ink: #000; --ink-soft: #333;
+    --line: #bbb; --sea: #0d5c8a; --sea-soft: #f2f6f9;
+  }
+  body { font-size: 11pt; padding: 0; }
+  .quiz__opt { border-color: #999; }
+  .lesson-nav, .quiz__score { display: none; }
+  a { text-decoration: none; color: inherit; }
+  figure, .aha, .quiz__item { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<article class="lesson">
+
+  <p class="kicker">Segla · Lektion 02 · Vinden</p>
+  <h1 class="lesson-title">Läsa vinden — ombord</h1>
+
+  <p class="lesson-goal">
+    <strong>Målet:</strong> hitta vindriktningen på fyra sätt utan att lita på instrument,
+    och avgöra om det är bra segelväder för giggen — innan du kastar loss.
+  </p>
+
+  <h2>Varför det här är steg noll</h2>
+  <p>
+    <a href="0001-anvanda-vinden.html">Lektion 01</a> gav dig vindens klocka. Men klockan är
+    värdelös om du inte vet var <em>tolv</em> är. Att läsa vinden = hitta tolv, hela tiden.
+    Vinden vrider och byar kommer — så du läser om, och om, och om. Det blir en vana du gör
+    var tionde sekund utan att tänka.
+  </p>
+
+  <h2>Fyra sätt att hitta vinden</h2>
+  <p>Ordnade snabbast först. De första två räcker nästan alltid.</p>
+  <ol>
+    <li><strong>Ansiktet &amp; öronen.</strong> Vrid långsamt huvudet tills det känns lika
+      i båda öronen och kylan sitter mitt i ansiktet — då pekar näsan mot vinden. Kräver
+      ingenting, funkar alltid.</li>
+    <li><strong>Windex / vindflöjeln</strong> i masttoppen. Pilen pekar mot vinden (dit
+      vinden kommer ifrån). Vänj dig att glutta upp ofta.</li>
+    <li><strong>Telltales</strong> — trådstumpar på vant och segel. På vantet visar de
+      vindens riktning; på seglet om det drar rätt (egen lektion om trim).</li>
+    <li><strong>Vattnet &amp; omgivningen.</strong> Mörka krusningar (<em>kattassar</em>) =
+      vindpust på väg dit. Läs även vimplar, flaggor, rök och ankrade båtar — de ligger
+      med fören mot vinden.</li>
+  </ol>
+
+  <div class="aha">
+    <span class="aha__label">Kopplingen till klockan</span>
+    <p style="margin:0">
+      Det du egentligen vill veta är <strong>vinkeln mellan vinden och fören</strong> — den
+      säger ditt segelläge. Hitta vinden (tolv), känn var fören pekar → du vet direkt om du
+      ligger i <span class="term">bidevind</span>, <span class="term">halvvind</span>,
+      <span class="term">slör</span> eller <span class="term">läns</span>.
+    </p>
+  </div>
+
+  <h3>Bra att veta: skenbar vind</h3>
+  <p>
+    När båten rör sig blandas den äkta vinden med din egen fartvind till en
+    <em>skenbar vind</em> — den känns lite mer framifrån än den verkliga. Det är den skenbara
+    vinden din kind och dina segel känner, och det är precis rätt att läsa av för att välja
+    segelläge. Mer om det längre fram — ingen brådska.
+  </p>
+
+  <h2>Är det bra segelväder?</h2>
+  <p>Snabbdom i meter per sekund (m/s). Fullständigt kort: <a href="../reference/vindstyrka.html">referens — vindstyrka</a>.</p>
+  <table class="tbl">
+    <caption>Vind → nybörjardom (gigg)</caption>
+    <thead><tr><th>Vind</th><th>Känsla</th><th>Gigg, nybörjare</th></tr></thead>
+    <tbody>
+      <tr><td>0–2 m/s</td><td>Nästan stiltje</td><td>Trögt — kanske ro</td></tr>
+      <tr><td>3–5 m/s</td><td>Lätt bris</td><td>⭐ Guldläge</td></tr>
+      <tr><td>6–8 m/s</td><td>Friskt</td><td>Kul, mer att göra</td></tr>
+      <tr><td>&gt;8 m/s + byar</td><td>Mycket</td><td>Vänta som nybörjare</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Titta på <strong>byvinden</strong> i prognosen, inte bara medelvinden — byarna är det som
+    överraskar. "5 m/s, byar 9" betyder att du ibland seglar i 9.
+  </p>
+
+  <section class="quiz" data-quiz aria-label="Snabbtest: läsa vinden">
+    <h2>Snabbtest</h2>
+    <p style="margin-top:-0.3rem;color:var(--ink-soft);font-size:0.95rem">
+      Svara ur minnet först. Kämpigt = det fastnar.</p>
+
+    <div class="quiz__item" data-answer="2">
+      <p class="quiz__prompt">1. Vilket sätt att hitta vinden kräver ingen utrustning alls?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Windex i masttoppen</button>
+        <button class="quiz__opt" type="button">Telltales på seglet</button>
+        <button class="quiz__opt" type="button">Känna på ansiktet</button>
+        <button class="quiz__opt" type="button">Kolla appen i land</button>
+      </div>
+      <p class="quiz__explain" hidden>Ansiktet/öronen funkar alltid, utan grejer, direkt ombord.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="0">
+      <p class="quiz__prompt">2. Windex/vindflöjeln i masttoppen pekar...</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Mot vinden (dit den kommer ifrån)</button>
+        <button class="quiz__opt" type="button">Dit båten är på väg</button>
+        <button class="quiz__opt" type="button">Rakt akterut jämt</button>
+        <button class="quiz__opt" type="button">Mot närmaste land</button>
+      </div>
+      <p class="quiz__explain" hidden>Flöjeln ställer sig i vinden och pilen pekar mot vindens källa — din "tolv".</p>
+    </div>
+
+    <div class="quiz__item" data-answer="2">
+      <p class="quiz__prompt">3. Mörka krusningar (kattassar) på vattnet betyder...</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Grund precis under ytan</button>
+        <button class="quiz__opt" type="button">Att strömmen vänder</button>
+        <button class="quiz__opt" type="button">En vindpust på väg dit</button>
+        <button class="quiz__opt" type="button">Att det snart blir stiltje</button>
+      </div>
+      <p class="quiz__explain" hidden>Kattassar = vind som når ytan där borta. Bra förvarning på pust och byar.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">4. Bäst segelväder för dig som nybörjare i giggen?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">0–1 m/s</button>
+        <button class="quiz__opt" type="button">3–5 m/s</button>
+        <button class="quiz__opt" type="button">8–10 m/s</button>
+        <button class="quiz__opt" type="button">12–15 m/s</button>
+      </div>
+      <p class="quiz__explain" hidden>3–5 m/s = nog fart för att lära, lugnt nog att hinna tänka.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="3">
+      <p class="quiz__prompt">5. Vad i prognosen överraskar mest och måste kollas?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Lufttrycket i hPa</button>
+        <button class="quiz__opt" type="button">Soluppgångens tid</button>
+        <button class="quiz__opt" type="button">Vattnets temperatur</button>
+        <button class="quiz__opt" type="button">Byvinden (vindbyarna)</button>
+      </div>
+      <p class="quiz__explain" hidden>Byar kan vara 1,5–2× medelvinden. Planera efter dem, inte efter medel.</p>
+    </div>
+
+    <p class="quiz__score" data-score aria-live="polite"></p>
+  </section>
+
+  <div class="ask-teacher">
+    <strong>Fråga din lärare.</strong> Kör fast — fråga mig direkt.
+    T.ex.: <em>"Hur ser en kattass ut på riktigt?"</em>,
+    <em>"Vad är skillnaden på skenbar och sann vind egentligen?"</em> eller
+    <em>"Var sitter windex på giggen?"</em>
+  </div>
+
+  <div class="footer-block">
+    <h2>Källor &amp; vidare läsning</h2>
+    <ul class="sources">
+      <li><strong>Referens att spara:</strong> <a href="../reference/vindstyrka.html">Vindstyrka — snabbkort</a> (Beaufort/m/s → giggen).</li>
+      <li><strong>Väder:</strong> SMHI sjöväder (smhi.se) — riktning, medelvind, byvind, sikt.</li>
+      <li>Svenska Kryssarklubbens seglarskola (sxk.se) — grunderna i vindläsning och trim.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a href="0001-anvanda-vinden.html">← Lektion 01: Vindens klocka</a>
+    <a href="../GLOSSARY.html">Ordlista</a>
+    <a href="0003-segeltrim.html">Nästa: Lektion 03 — Segeltrim →</a>
+  </nav>
+
+</article>
+<script>
+/* ============================================================
+   SEGLA — delad quiz-widget
+   Kontrakt (HTML):
+   <section class="quiz" data-quiz>
+     <div class="quiz__item" data-answer="1">        <- 0-baserat index på rätt svar
+       <p class="quiz__prompt">Fraga?</p>
+       <div class="quiz__options">
+         <button class="quiz__opt" type="button">A</button>
+         <button class="quiz__opt" type="button">B</button>
+       </div>
+       <p class="quiz__explain" hidden>Forklaring efter svar.</p>
+     </div>
+     <p class="quiz__score" data-score aria-live="polite"></p>
+   </section>
+   Omedelbar feedback per fraga + lopande poang. Retrieval practice.
+   ============================================================ */
+(function () {
+  function initQuiz(quiz) {
+    var items = Array.prototype.slice.call(quiz.querySelectorAll('.quiz__item'));
+    var scoreEl = quiz.querySelector('[data-score]');
+    var total = items.length;
+    var answered = 0;
+    var correct = 0;
+
+    function updateScore() {
+      if (!scoreEl) return;
+      if (answered === 0) { scoreEl.textContent = ''; return; }
+      scoreEl.textContent = 'Rätt: ' + correct + ' / ' + total +
+        (answered === total ? '  —  klart!' : '');
+    }
+
+    items.forEach(function (item) {
+      var answerIdx = parseInt(item.getAttribute('data-answer'), 10);
+      var opts = Array.prototype.slice.call(item.querySelectorAll('.quiz__opt'));
+      var explain = item.querySelector('.quiz__explain');
+      var done = false;
+
+      opts.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          if (done) return;
+          done = true;
+          answered += 1;
+          var right = idx === answerIdx;
+          if (right) correct += 1;
+
+          btn.classList.add(right ? 'is-correct' : 'is-wrong');
+          if (!right && opts[answerIdx]) opts[answerIdx].classList.add('is-correct');
+          opts.forEach(function (b) { b.disabled = true; });
+          if (explain) explain.hidden = false;
+          updateScore();
+        });
+      });
+    });
+
+    updateScore();
+  }
+
+  function boot() {
+    Array.prototype.slice.call(document.querySelectorAll('[data-quiz]')).forEach(initQuiz);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>

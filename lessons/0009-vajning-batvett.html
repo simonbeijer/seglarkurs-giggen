@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lektion 09 — Väjningsregler &amp; båtvett</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<article class="lesson">
+
+  <p class="kicker">Segla · Lektion 09 · Sjön</p>
+  <h1 class="lesson-title">Väjningsregler &amp; båtvett</h1>
+
+  <p class="lesson-goal">
+    <strong>Målet:</strong> veta vem som väjer för vem i de vanliga mötena — och de oskrivna
+    reglerna som gör dig trygg och välkommen på vattnet.
+  </p>
+
+  <h2>Segelbåt möter segelbåt</h2>
+  <p>Två enkla regler, och de bygger på ord du redan kan:</p>
+  <ul>
+    <li><strong>Olika halsar:</strong> den på <span class="term">babords halsar</span> viker för
+      den på <span class="term">styrbords halsar</span>. (Vind från styrbord = företräde.)</li>
+    <li><strong>Samma halsar:</strong> båten i <span class="term">lovart</span> (närmast vinden,
+      "ovanför") viker för båten i <span class="term">lä</span>.</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 360 288" role="img" aria-labelledby="v-title v-desc">
+      <title id="v-title">Två segelbåtar på olika halsar</title>
+      <desc id="v-desc">Vinden kommer uppifrån. Båt A på styrbords halsar har företräde;
+        båt B på babords halsar viker och går bakom A.</desc>
+
+      <text x="180" y="16" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#4a5a68" letter-spacing="2">VIND</text>
+      <line x1="180" y1="24" x2="180" y2="52" stroke="#4a5a68" stroke-width="3"/>
+      <path d="M180 58 L174 48 L186 48 Z" fill="#4a5a68"/>
+
+      <!-- B: babords halsar, viker (amber), pekar upp-höger -->
+      <polygon points="120,196 92,214 104,232" fill="#b8860b"/>
+      <!-- B viker bakom A -->
+      <path d="M118 200 Q176 168 222 206" fill="none" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M222 206 L212 202 L215 213 Z" fill="#b8860b"/>
+
+      <!-- A: styrbords halsar, företräde (grön), pekar upp-vänster -->
+      <polygon points="240,196 268,214 256,232" fill="#2e7d55"/>
+
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <text x="96"  y="254" font-size="12.5" font-weight="700" fill="#b8860b">B · babords halsar</text>
+        <text x="96"  y="270" font-size="12" fill="#8a6d3b">viker (går bakom)</text>
+        <text x="262" y="254" font-size="12.5" font-weight="700" fill="#2e7d55">A · styrbords halsar</text>
+        <text x="262" y="270" font-size="12" fill="#2e7d55">företräde</text>
+      </g>
+    </svg>
+    <figcaption>Olika halsar: styrbords halsar (A) har företräde, babords halsar (B) viker.</figcaption>
+  </figure>
+
+  <h2>Segelbåt möter motorbåt</h2>
+  <p>
+    Som segelbåt har du oftast företräde — <strong>motorbåten viker för dig</strong>. Men med ett
+    stort undantag för sunt förnuft:
+  </p>
+  <div class="aha">
+    <span class="aha__label">Stora kan inte stanna</span>
+    <p style="margin:0">
+      Du väjer för <strong>stora fartyg, färjor och yrkestrafik</strong> och för fartyg som är
+      bundna till en <span class="term">farled</span> — oavsett vad regeln säger. En färja kan inte
+      svänga för en gigg; en gigg kan lätt gå undan. Håll dig <em>ur vägen</em> i god tid.
+    </p>
+  </div>
+
+  <h2>Omkörning &amp; två grundprinciper</h2>
+  <ul>
+    <li><strong>Omkörning:</strong> den som kör om viker alltid för den som körs om.</li>
+    <li><strong>Håll utkik</strong> — hela tiden, åt alla håll. De flesta tillbud beror på dålig utkik.</li>
+    <li><strong><span class="term">Väjningsplikt</span> ≠ rätt att köra på.</strong> Har du företräde
+      håller du kurs och fart — men om den andra inte viker <em>måste</em> du ändå undvika kollision.</li>
+  </ul>
+
+  <h2>Båtvett — de oskrivna reglerna</h2>
+  <ul>
+    <li><strong>Sakta ner och minimera <span class="term">svall</span></strong> nära bryggor,
+      badplatser, kajaker och andra båtar. Ditt svall är ditt ansvar.</li>
+    <li><strong>Naturhänsyn:</strong> respektera fågelskyddsområden (landstigningsförbud under
+      häckning), skräpa inte, ankra varsamt i naturhamn.</li>
+    <li><strong>Säkerhet:</strong> flytväst på, kolla vädret, och säg till någon i land vart du ska
+      och när du är tillbaka.</li>
+    <li><strong>Sjömanskap:</strong> hjälp den som är i knipa. Det förväntas på sjön.</li>
+  </ul>
+
+  <section class="quiz" data-quiz aria-label="Snabbtest: väjning &amp; båtvett">
+    <h2>Snabbtest</h2>
+    <p style="margin-top:-0.3rem;color:var(--ink-soft);font-size:0.95rem">Ur minnet först.</p>
+
+    <div class="quiz__item" data-answer="0">
+      <p class="quiz__prompt">1. Två segelbåtar, olika halsar — vem viker?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Den på babords halsar</button>
+        <button class="quiz__opt" type="button">Den på styrbords halsar</button>
+        <button class="quiz__opt" type="button">Den största båten</button>
+        <button class="quiz__opt" type="button">Den snabbaste båten</button>
+      </div>
+      <p class="quiz__explain" hidden>Styrbords halsar har företräde. Babords halsar viker.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">2. Två segelbåtar, samma halsar — vem viker?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Den i lä</button>
+        <button class="quiz__opt" type="button">Den i lovart</button>
+        <button class="quiz__opt" type="button">Den akterut</button>
+        <button class="quiz__opt" type="button">Ingen viker</button>
+      </div>
+      <p class="quiz__explain" hidden>Lovart (närmast vinden, ovanför) viker för lä.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="0">
+      <p class="quiz__prompt">3. Du möter en stor passagerarfärja i en farled. Vad gör du?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Väjer för färjan i god tid</button>
+        <button class="quiz__opt" type="button">Håller kurs — färjan viker</button>
+        <button class="quiz__opt" type="button">Ökar farten och korsar</button>
+        <button class="quiz__opt" type="button">Ankrar i farleden</button>
+      </div>
+      <p class="quiz__explain" hidden>Stora fartyg och färjor kan inte stanna. Håll dig ur vägen — sunt förnuft slår regeln.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">4. Du har företräde men den andra viker inte. Vad gäller?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Kör på — du har rätt</button>
+        <button class="quiz__opt" type="button">Undvik ändå kollision</button>
+        <button class="quiz__opt" type="button">Öka farten undan</button>
+        <button class="quiz__opt" type="button">Stanna tvärt</button>
+      </div>
+      <p class="quiz__explain" hidden>Väjningsplikt ≠ rätt att köra på. Du måste alltid agera för att undvika kollision.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">5. Du passerar nära en badplats och en brygga. Båtvett?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Full fart förbi</button>
+        <button class="quiz__opt" type="button">Sakta ner, minimera svall</button>
+        <button class="quiz__opt" type="button">Tuta och gasa</button>
+        <button class="quiz__opt" type="button">Kör så nära som möjligt</button>
+      </div>
+      <p class="quiz__explain" hidden>Sakta + minimera svall nära folk och bryggor. Ditt svall är ditt ansvar.</p>
+    </div>
+
+    <p class="quiz__score" data-score aria-live="polite"></p>
+  </section>
+
+  <div class="ask-teacher">
+    <strong>Fråga din lärare.</strong> T.ex.:
+    <em>"Hur ser jag vilka halsar en annan båt har på avstånd?"</em>,
+    <em>"Vad gäller mot en kajak?"</em> eller
+    <em>"Måste jag ha lanternor på giggen på kvällen?"</em>
+  </div>
+
+  <div class="footer-block">
+    <h2>Källor &amp; vidare läsning</h2>
+    <ul class="sources">
+      <li>Transportstyrelsen (transportstyrelsen.se) — sjövägsreglerna (de internationella reglerna, COLREG).</li>
+      <li>Svenska Kryssarklubben (sxk.se) — båtvett och sjömanskap.</li>
+      <li>Ordlista: <a href="../GLOSSARY.md">GLOSSARY.md</a>.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a href="0008-sjokortet.html">← Lektion 08: Sjökortet</a>
+    <a href="../GLOSSARY.md">Ordlista</a>
+    <a href="0010-slutquiz.html">Slutquiz — allt på en gång →</a>
+  </nav>
+
+</article>
+</body>
+</html>

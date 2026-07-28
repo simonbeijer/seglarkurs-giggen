@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lektion 05 — Stagvändning &amp; kryssa</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/sequence.js" defer></script>
+</head>
+<body>
+<article class="lesson">
+
+  <p class="kicker">Segla · Lektion 05 · Manöver</p>
+  <h1 class="lesson-title">Stagvändning &amp; kryssa</h1>
+
+  <p class="lesson-goal">
+    <strong>Målet:</strong> ta dig <em>mot</em> vinden genom att kryssa, och kunna en
+    stagvändning steg för steg på giggen — så du alltid kan segla hem, även rakt i motvind.
+  </p>
+
+  <h2>Varför kryssa</h2>
+  <p>
+    Från <a href="0001-anvanda-vinden.html">L01</a>: du kan inte segla rakt mot vinden
+    (<span class="term">no-go-zonen</span>). Så du tar dig dit i sicksack — bidevind åt ena
+    hållet, sedan åt andra. Det är att <span class="term">kryssa</span>. Varje gång du svänger
+    fören genom vinden gör du en <span class="term">stagvändning</span>.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 360 340" role="img" aria-labelledby="k-title k-desc">
+      <title id="k-title">Kryssa mot vinden</title>
+      <desc id="k-desc">Vinden kommer uppifrån. Båten sicksackar i bidevind mot ett mål rakt
+        i vindriktningen, och byter håll i två stagvändningar.</desc>
+
+      <!-- vind -->
+      <text x="180" y="15" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#4a5a68" letter-spacing="2">VIND</text>
+      <line x1="180" y1="22" x2="180" y2="50" stroke="#4a5a68" stroke-width="3"/>
+      <path d="M180 56 L174 46 L186 46 Z" fill="#4a5a68"/>
+
+      <!-- no-go-kon -->
+      <polygon points="180,62 112,316 248,316" fill="#c0392b" fill-opacity="0.09"/>
+      <text x="180" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#c0392b" fill-opacity="0.65">no-go</text>
+
+      <!-- mål + start -->
+      <circle cx="180" cy="66" r="6" fill="#0d5c8a"/>
+      <text x="196" y="62" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0d5c8a">mål (mot vinden)</text>
+      <rect x="176" y="304" width="9" height="9" fill="#4a5a68"/>
+      <text x="192" y="313" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" fill="#4a5a68">start</text>
+
+      <!-- kryss-väg -->
+      <polyline points="180,308 118,220 242,140 180,66" fill="none" stroke="#0d5c8a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="118" cy="220" r="5" fill="#b8860b"/>
+      <circle cx="242" cy="140" r="5" fill="#b8860b"/>
+
+      <!-- etiketter -->
+      <g font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#8a6d3b">
+        <text x="10" y="228" text-anchor="start">stagvändning</text>
+        <line x1="86" y1="224" x2="113" y2="220" stroke="#c9c1b2" stroke-width="1"/>
+        <text x="258" y="128" text-anchor="start">stagvändning</text>
+        <line x1="256" y1="132" x2="247" y2="140" stroke="#c9c1b2" stroke-width="1"/>
+      </g>
+      <text x="60" y="278" text-anchor="start" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0d5c8a" transform="rotate(-54 60 278)">bidevind</text>
+    </svg>
+    <figcaption>Kryssa: sicksacka i bidevind mot vindriktningen. Gula punkter = stagvändningar.</figcaption>
+  </figure>
+
+  <h2>Två sidor, två halsar</h2>
+  <p>
+    Ombord säger du <span class="term">babord</span> (vänster, sett framåt) och
+    <span class="term">styrbord</span> (höger). Vilken sida vinden träffar avgör dina
+    <span class="term">halsar</span>: vind från babord = babords halsar, vind från styrbord =
+    styrbords halsar. När du kryssar byter du halsar vid varje stagvändning. (Samma ord styr
+    väjningsreglerna — mer om det i prioritet 3.)
+  </p>
+  <div class="aha">
+    <span class="aha__label">Stagvändning vs gipp</span>
+    <p style="margin:0">
+      <strong>Stagvändning</strong> = fören svänger genom vindögat (uppåt vinden). <strong>Gipp</strong>
+      = aktern svänger genom vinden (nedåt, undanvind) — en annan manöver med egen lektion.
+      Här handlar allt om stagvändningen.
+    </p>
+  </div>
+
+  <h2>Stagvändning — steg för steg (solo)</h2>
+  <ol>
+    <li><strong>Kolla fritt vatten och att du har fart.</strong> Farten bär dig genom no-go-zonen. Är du seg — fall av en gnutta och bygg fart först.</li>
+    <li><strong>Säg "vänder" och för rorkulten mot seglen</strong> (mot lä). Fören börjar svänga upp mot vinden.</li>
+    <li><strong>Fören går genom vindögat.</strong> Seglen killar ett ögonblick — låt farten bära runt, tveka inte.</li>
+    <li><strong>Byt fockskot:</strong> släpp det gamla, dra hem det nya på den nya sidan (annars backar focken).</li>
+    <li><strong>Räta rorkulten på nya bogen</strong> och trimma in bidevind. Bygg fart — klar för nästa slag.</li>
+  </ol>
+
+  <div class="seq" data-seq>
+    <p class="seq__prompt">Klicka de fem stegen i rätt ordning (blandade):</p>
+    <div class="seq__pool">
+      <button class="seq__item" type="button" data-order="2">Fören går genom vindögat — seglen killar, låt farten bära runt</button>
+      <button class="seq__item" type="button" data-order="0">Kolla fritt vatten och att du har fart</button>
+      <button class="seq__item" type="button" data-order="4">Räta rorkulten på nya bogen och trimma in bidevind</button>
+      <button class="seq__item" type="button" data-order="1">Säg "vänder" och för rorkulten mot seglen (mot lä)</button>
+      <button class="seq__item" type="button" data-order="3">Släpp gamla fockskotet, dra hem det nya</button>
+    </div>
+    <p class="seq__status" aria-live="polite"></p>
+    <button class="seq__reset" type="button" data-seq-reset>Börja om</button>
+  </div>
+
+  <h2>Vanligaste felet: i stag</h2>
+  <p>
+    Går du in i vändningen för långsamt (eller tvekar mitt i) dör farten och du fastnar rakt
+    mot vinden med killande segel — du ligger <span class="term">i stag</span> ("in irons").
+    <strong>Lösning:</strong> vänta tills båten glider bakåt, lägg rorkulten åt rätt håll för
+    backning, eller håll ut focken mot vinden så fören blåser av. <strong>Förebygg:</strong>
+    gå in med fart. På giggen hjälper den tunga kölen dig att bära runt — men ge henne farten.
+  </p>
+
+  <section class="quiz" data-quiz aria-label="Snabbtest: stagvändning">
+    <h2>Snabbtest</h2>
+    <p style="margin-top:-0.3rem;color:var(--ink-soft);font-size:0.95rem">Ur minnet först.</p>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">1. Vad är en stagvändning?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Att svänga aktern genom vinden</button>
+        <button class="quiz__opt" type="button">Att svänga fören genom vindögat</button>
+        <button class="quiz__opt" type="button">Att släppa alla segel</button>
+        <button class="quiz__opt" type="button">Att ankra rakt i vinden</button>
+      </div>
+      <p class="quiz__explain" hidden>Fören genom vindögat → vinden byter sida. (Aktern genom vinden = gipp.)</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">2. Varför måste du ha fart in i vändningen?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">För att kölen ska fällas ut</button>
+        <button class="quiz__opt" type="button">För att bära fören genom no-go-zonen</button>
+        <button class="quiz__opt" type="button">För att seglen ska revas</button>
+        <button class="quiz__opt" type="button">För att focken ska backa</button>
+      </div>
+      <p class="quiz__explain" hidden>Utan fart stannar du mitt i no-go och ligger i stag.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="0">
+      <p class="quiz__prompt">3. Du fastnar rakt mot vinden, seglen bara killar. Det kallas?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">I stag</button>
+        <button class="quiz__opt" type="button">På kryssen</button>
+        <button class="quiz__opt" type="button">På länsen</button>
+        <button class="quiz__opt" type="button">I lovart</button>
+      </div>
+      <p class="quiz__explain" hidden>"I stag" = in irons. Fören blåser av när du backar rodret eller håller ut focken.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">4. Mitt i vändningen — vad gör du med fockskoten?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Låter båda vara</button>
+        <button class="quiz__opt" type="button">Släpper gamla, drar hem nya</button>
+        <button class="quiz__opt" type="button">Drar hem båda hårt</button>
+        <button class="quiz__opt" type="button">Släpper båda helt</button>
+      </div>
+      <p class="quiz__explain" hidden>Focken byter sida: släpp läskotet, ta hem det nya — annars backar den.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="2">
+      <p class="quiz__prompt">5. Att ta sig mot vinden med upprepade stagvändningar kallas?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Att länsa</button>
+        <button class="quiz__opt" type="button">Att gippa</button>
+        <button class="quiz__opt" type="button">Att kryssa</button>
+        <button class="quiz__opt" type="button">Att reva</button>
+      </div>
+      <p class="quiz__explain" hidden>Kryssa = sicksacka i bidevind mot vinden, med en stagvändning i varje hörn.</p>
+    </div>
+
+    <p class="quiz__score" data-score aria-live="polite"></p>
+  </section>
+
+  <div class="ask-teacher">
+    <strong>Fråga din lärare.</strong> T.ex.:
+    <em>"Hur snävt kan jag vända utan att tappa fart?"</em>,
+    <em>"Hur tar jag mig loss ur 'i stag' på giggen?"</em> eller
+    <em>"Hur vet jag när jag ska slå för att nå målet?"</em>
+  </div>
+
+  <div class="footer-block">
+    <h2>Källor &amp; vidare läsning</h2>
+    <ul class="sources">
+      <li>Svenska Kryssarklubbens seglarskola (sxk.se) — stagvändning, kryss och att ta sig ur "i stag".</li>
+      <li>Ordlista: <a href="../GLOSSARY.md">GLOSSARY.md</a> · Din båt: <a href="../reference/giggen.html">faktablad</a>.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a href="0004-giggen.html">← Lektion 04: Giggen</a>
+    <a href="../GLOSSARY.md">Ordlista</a>
+    <a href="0006-sjomarken-lateral.html">Nästa: Lektion 06 — Lateralmärken →</a>
+  </nav>
+
+</article>
+</body>
+</html>

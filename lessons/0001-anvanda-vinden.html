@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lektion 01 — Använd vinden: vindens klocka</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<article class="lesson">
+
+  <p class="kicker">Segla · Lektion 01 · Vinden</p>
+  <h1 class="lesson-title">Använd vinden — vindens klocka</h1>
+
+  <p class="lesson-goal">
+    <strong>Målet:</strong> efter den här lektionen kan du, utifrån var vinden kommer ifrån,
+    säga åt vilket håll båten <em>kan</em> och <em>inte kan</em> segla — och namnge varje
+    segelläge från bidevind till läns.
+  </p>
+
+  <h2>Kärnidén</h2>
+  <p>
+    Ett segel driver båten på två sätt. Med vinden rakt bakifrån fungerar det som en
+    duk som knuffas framåt. I alla andra lägen fungerar det som en <em>vinge</em>: vinden
+    stryker längs seglet och suger båten framåt. Därför kan en segelbåt gå i nästan alla
+    riktningar — utom en.
+  </p>
+  <p>
+    Den enda riktning du <strong>inte</strong> kan segla är rakt mot vinden, och en bit på
+    var sida — ungefär 45°. Pekar båten dit står seglen och flaxar ("killar") och farten
+    dör. Den riktningen heter <span class="term">i vindögat</span>, och kilen runt den kallas
+    <span class="term">no-go-zonen</span>.
+  </p>
+
+  <h2>Vindens klocka</h2>
+  <p>
+    Tänk dig vinden som klockan tolv. Ju längre bort från tolv du pekar fören, desto mer
+    kommer vinden från sidan och till slut bakifrån. Varje sektor har ett eget namn:
+  </p>
+
+  <figure>
+    <svg viewBox="-70 -20 540 460" role="img"
+         aria-labelledby="wc-title wc-desc">
+      <title id="wc-title">Vindens klocka</title>
+      <desc id="wc-desc">Vinden kommer uppifrån. Runt båten visas segellägena:
+        i vindögat (no-go) överst, bidevind snett mot vinden, halvvind från sidan,
+        slör snett bakifrån och läns rakt bakifrån.</desc>
+
+      <!-- grundring -->
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#cfc8ba" stroke-width="28"/>
+
+      <!-- färgade band per segelläge (mittlinje r=150) -->
+      <!-- no-go: -45 -> 45 -->
+      <path d="M93.93 93.93 A150 150 0 0 1 306.07 93.93" fill="none" stroke="#c0392b" stroke-width="28"/>
+      <!-- bidevind styrbord 45->70 / babord -70->-45 -->
+      <path d="M306.07 93.93 A150 150 0 0 1 340.95 148.70" fill="none" stroke="#b8860b" stroke-width="28"/>
+      <path d="M59.05 148.70 A150 150 0 0 1 93.93 93.93"  fill="none" stroke="#b8860b" stroke-width="28"/>
+      <!-- halvvind 70->110 / -110->-70 -->
+      <path d="M340.95 148.70 A150 150 0 0 1 340.95 251.30" fill="none" stroke="#2e7d55" stroke-width="28"/>
+      <path d="M59.05 251.30 A150 150 0 0 1 59.05 148.70"   fill="none" stroke="#2e7d55" stroke-width="28"/>
+      <!-- slör 110->160 / -160->-110 -->
+      <path d="M340.95 251.30 A150 150 0 0 1 251.30 340.95" fill="none" stroke="#0d5c8a" stroke-width="28"/>
+      <path d="M148.70 340.95 A150 150 0 0 1 59.05 251.30"  fill="none" stroke="#0d5c8a" stroke-width="28"/>
+      <!-- läns 160->200 (genom botten) -->
+      <path d="M251.30 340.95 A150 150 0 0 1 148.70 340.95" fill="none" stroke="#5b4b8a" stroke-width="28"/>
+
+      <!-- vind-pil uppifrån -->
+      <text x="200" y="-4" text-anchor="middle" font-family="system-ui, sans-serif"
+            font-size="15" font-weight="700" fill="#4a5a68" letter-spacing="2">VIND</text>
+      <line x1="200" y1="6" x2="200" y2="40" stroke="#4a5a68" stroke-width="3"/>
+      <path d="M200 46 L194 36 L206 36 Z" fill="#4a5a68"/>
+
+      <!-- båt i mitten -->
+      <path d="M200 172 C212 188 212 214 200 230 C188 214 188 188 200 172 Z"
+            fill="#4a5a68"/>
+      <line x1="200" y1="178" x2="200" y2="224" stroke="#fbf9f4" stroke-width="2"/>
+
+      <!-- etiketter (styrbordssidan) -->
+      <g font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+        <text x="200" y="56"  text-anchor="middle" fill="#ffffff">I VINDÖGAT</text>
+        <text x="200" y="86"  text-anchor="middle" fill="#8a6d3b" font-size="12" font-weight="600">no-go-zon</text>
+        <text x="352" y="102" text-anchor="start"  fill="#8a6d3b">Bidevind</text>
+        <text x="378" y="205" text-anchor="start"  fill="#2e7d55">Halvvind</text>
+        <text x="330" y="330" text-anchor="start"  fill="#0d5c8a">Slör</text>
+        <text x="200" y="382" text-anchor="middle" fill="#5b4b8a">Läns</text>
+      </g>
+    </svg>
+    <figcaption>Vindens klocka. Röd kil = du kan inte segla där. Allt annat går.
+      Bilden visar styrbordssidan; babordssidan är spegelvänd.</figcaption>
+  </figure>
+
+  <table class="tbl">
+    <caption>Segellägen — från vinden och bakåt</caption>
+    <thead>
+      <tr><th>Segelläge</th><th>Vinden kommer</th><th>Ungefär</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>I vindögat (no-go)</td><td>rakt framifrån</td><td>0°</td></tr>
+      <tr><td><span class="term">Bidevind</span></td><td>snett framifrån, så nära du kan</td><td>~45°</td></tr>
+      <tr><td><span class="term">Halvvind</span></td><td>rakt från sidan</td><td>~90°</td></tr>
+      <tr><td><span class="term">Slör</span></td><td>snett bakifrån</td><td>~135°</td></tr>
+      <tr><td><span class="term">Läns</span></td><td>rakt bakifrån</td><td>~180°</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Den stora poängen: att segla mot vinden</h2>
+  <p>
+    Eftersom du inte kan segla rakt mot vinden tar du dig dit i sicksack: segla
+    <span class="term">bidevind</span> åt ena hållet, byt sida, bidevind åt andra hållet.
+    Det kallas att <span class="term">kryssa</span>. Själva bytet — att svänga fören
+    genom vindögat — heter <em>stagvändning</em> och får en egen lektion.
+  </p>
+
+  <div class="aha">
+    <span class="aha__label">Lär dig nu — används överallt</span>
+    <p style="margin:0">
+      <span class="term">Lovart</span> = sidan vinden kommer <em>ifrån</em>.
+      <span class="term">Lä</span> = sidan bort från vinden.
+      Nästan alla kommandon och sjövägsregler bygger på de två orden, så nöt in dem tidigt.
+    </p>
+  </div>
+
+  <section class="quiz" data-quiz aria-label="Snabbtest: segellägen">
+    <h2>Snabbtest</h2>
+    <p style="margin-top:-0.3rem;color:var(--ink-soft);font-size:0.95rem">
+      Svara ur minnet — titta inte tillbaka på tabellen förrän efteråt. Det känns svårare,
+      och det är precis därför det fastnar.</p>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">1. Vinden kommer rakt in från sidan, ca 90°. Vilket segelläge?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Bidevind</button>
+        <button class="quiz__opt" type="button">Halvvind</button>
+        <button class="quiz__opt" type="button">Slör</button>
+        <button class="quiz__opt" type="button">Läns</button>
+      </div>
+      <p class="quiz__explain" hidden>Vind tvärs in = halvvind. Ofta det enklaste och snabbaste läget.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">2. Du vill ta dig dit vinden kommer ifrån. Vad gör du?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Seglar rakt mot vinden</button>
+        <button class="quiz__opt" type="button">Kryssar i bidevind</button>
+        <button class="quiz__opt" type="button">Länsar undan vinden</button>
+        <button class="quiz__opt" type="button">Släpper alla segel</button>
+      </div>
+      <p class="quiz__explain" hidden>Rakt mot vinden går inte (no-go). Du kryssar: sicksack i bidevind och byter halsar.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="2">
+      <p class="quiz__prompt">3. Vinden kommer rakt akterifrån, ca 180°. Vilket segelläge?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Bidevind</button>
+        <button class="quiz__opt" type="button">Slör</button>
+        <button class="quiz__opt" type="button">Läns</button>
+        <button class="quiz__opt" type="button">Halvvind</button>
+      </div>
+      <p class="quiz__explain" hidden>Vind rakt bakifrån = läns. Seglet fångar vinden som en duk.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="1">
+      <p class="quiz__prompt">4. Sidan som vinden kommer ifrån kallas?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Lä</button>
+        <button class="quiz__opt" type="button">Lovart</button>
+        <button class="quiz__opt" type="button">Slör</button>
+        <button class="quiz__opt" type="button">Akter</button>
+      </div>
+      <p class="quiz__explain" hidden>Lovart = mot vinden, lä = bort från vinden. Grunden för nästan alla kommandon.</p>
+    </div>
+
+    <div class="quiz__item" data-answer="2">
+      <p class="quiz__prompt">5. Vinden kommer snett akterifrån, mellan halvvind och läns. Vilket segelläge?</p>
+      <div class="quiz__options">
+        <button class="quiz__opt" type="button">Bidevind</button>
+        <button class="quiz__opt" type="button">Halvvind</button>
+        <button class="quiz__opt" type="button">Slör</button>
+        <button class="quiz__opt" type="button">Läns</button>
+      </div>
+      <p class="quiz__explain" hidden>Mellan tvärs och rakt bak = slör (även kallat rumt). Ofta bekvämt och snabbt.</p>
+    </div>
+
+    <p class="quiz__score" data-score aria-live="polite"></p>
+  </section>
+
+  <div class="ask-teacher">
+    <strong>Fråga din lärare.</strong> Jag är din lärare — kör fast, fråga mig direkt i chatten.
+    T.ex.: <em>"Varför suger vinden båten framåt i bidevind?"</em>,
+    <em>"Hur känner jag på giggen att jag är i vindögat?"</em> eller
+    <em>"Kan man segla för nära vinden?"</em>
+  </div>
+
+  <div class="footer-block">
+    <h2>Källor &amp; vidare läsning</h2>
+    <ul class="sources">
+      <li><strong>Primärkälla att läsa:</strong> Svenska Kryssarklubbens seglarskola —
+        grunderna i segelteknik (sök upp via <em>sxk.se</em>). Sveriges stora, välmodererade seglarorganisation.</li>
+      <li><a href="https://www.sailguide.com/batfakta/giggen">Sailguide — Giggen</a>: din båtmodell (för prioritet 2, båtspecifik hantering).</li>
+      <li>Se även <a href="../RESOURCES.md">RESOURCES.md</a>. Vill du ha verifierade länkar? Säg till — jag kör inte webbsök rutinmässigt.</li>
+    </ul>
+  </div>
+
+  <nav class="lesson-nav">
+    <a href="../GLOSSARY.md">Ordlista</a>
+    <a href="../MISSION.md">Mission</a>
+    <a href="0002-lasa-vinden.html">Nästa: Lektion 02 — Läsa vinden →</a>
+  </nav>
+
+</article>
+</body>
+</html>
